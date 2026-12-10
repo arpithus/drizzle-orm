@@ -51,7 +51,7 @@ export const makeMySql2RawTextTypeCast = (client?: unknown): TypeCastFunction =>
 			: field.type === 'LONGLONG'
 			? safeIntegerOrText(field.string())
 			: field.type === 'JSON'
-			? parseJsonField(field.string('utf8'))
+			? parseJsonField(field.string('utf-8'))
 			: own
 			? own(field, next)
 			: next();
